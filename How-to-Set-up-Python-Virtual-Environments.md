@@ -56,3 +56,8 @@ To exit a virtual environment type:
 
 Before making a new virtual environment be sure to deactivate the environment you are currently in as shown above.  
 
+To remove a virtual environment type:
+
+    $ rmvirtualenv yourEnvName
+
+
