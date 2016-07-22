@@ -3,7 +3,7 @@
 2. Spec file
 
 Note:
-* Make sure the version numbers for the base directory in tarball, tarball name, and inside dist/mtt.spec file are the same.
+* Make sure the version numbers for the base directory in tarball (mtt-0.1/), tarball name (mtt-0.1.tar.gz), and inside dist/mtt.spec file (%define version 0.1) are the same.
 * `rpmbuild` command requires a specific file structure in home directory if not specified in `~/.rpmrc` file
 
 # Steps to build an RPM package.
