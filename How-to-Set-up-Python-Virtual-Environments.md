@@ -1,5 +1,3 @@
-IN DEVELOPMENT - NOT READY FOR USE
-
 Setting up a Python Virtual Environment is helpful for several reasons.  An isolated environment avoids conflicts with Python packages used by other programs on the users system. Also, virtual environments allow the user to choose which version of Python they want to run on and to easily switch between versions.
 
 ##### Install Python
