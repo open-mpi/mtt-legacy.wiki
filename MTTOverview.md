@@ -39,7 +39,7 @@ The MTT client is an executable named "mtt".  It is configured by an INI-style f
 ```
 shell$ mtt --file my_config_file.ini ...
 ```
-The most current sample of the INI file is in the Git repository (https://github.com/open-mpi/mtt/blob/master/samples/ompi-core-template.ini).  The file is split up into sections for each phase plus a global parameters section.  In classic INI-file style, sections are denoted with strings inside brackets and parameters are specified as "key = value" pairs.  For example:
+The most current sample of the INI file is in the Git repository (https://github.com/open-mpi/mtt/blob/master/samples/perl/ompi-core-template.ini).  The file is split up into sections for each phase plus a global parameters section.  In classic INI-file style, sections are denoted with strings inside brackets and parameters are specified as "key = value" pairs.  For example:
 ```
 # Lines beginning with "#" are comments
 [This is a section]
