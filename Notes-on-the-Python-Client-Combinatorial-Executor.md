@@ -1,4 +1,5 @@
-###The combinatorial executor creates a set of config.ini files to be passed through the sequential executor.
+
+The combinatorial executor creates a set of config.ini files to be passed through the sequential executor.
 
 Initially each [section] of the original ini file are stored in individual files. The sections [MiddlewareGet] and [TestRun] are treated differently than all the other sections. First the [MiddlewareGet] sections are paired with the [TestRun] sections to create the base files to build upon. To get multiples of these sections simply add :id to make each one unique. Now we have the base runLog and the other sections in the iniLog. 
 
