@@ -26,14 +26,6 @@ Users
 Developers
 -----
 
- * Please login to this trac (see the "Login" button in the top right) and then click on the "Settings" page to set your real name and e-mail address.  This allows us to assign tickets to you.
- * Notes about viewing MTT trac ticket activity:
-   * To sign up on a mailing list to see *all* ticket activity, go to this URL: http://www.open-mpi.org/mailman/listinfo.cgi/mtt-bugs
-   * If you do not join this list, you will only have ticket activity e-mailed to you if:
-     * If you are the owner of a ticket, or
-     * If a ticket is assigned to you, or
-     * Your e-mail address is listed in the CC on a ticket
-   * Of course, you can always come to the web page and view ticket activity.
  * [[MTT Database|Database]] Setup Notes
  * [[MTT HTTP Server|HTTPServer]] Setup Notes
  * [[MTT Server Maintenance|ServerMaintenance]] Notes
