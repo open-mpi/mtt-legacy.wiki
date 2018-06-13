@@ -34,6 +34,10 @@ Both the MTT Cherrypy Server as well as the PostgreSQL database need to be runni
         echo "MTT Server is working correctly"
     fi
 
+## Linux (systemd)
+
+The above steps to start the MTT server will not insure that the service will get restarted in the event of a process failure or a reboot.  One option to address this problem is to run the service using systemd.
+
 ## Interfaces
 
 The server uses a JSON RESTful API for communicating with the Python Client and with any other viewer applications. This API is defined in `dispatchers.py`. Each interface has a class and a POST method which is called every time a request is made to the server. Within this POST method, API in `db_pgv3.py` is called to submit data to or query data from the database.
