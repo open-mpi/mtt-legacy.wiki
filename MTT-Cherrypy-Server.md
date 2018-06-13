@@ -34,7 +34,7 @@ Both the MTT Cherrypy Server as well as the PostgreSQL database need to be runni
         echo "MTT Server is working correctly"
     fi
 
-## Linux (systemd)
+### Linux (systemd)
 
 The above steps to start the MTT server will not insure that the service will get restarted in the event of a process failure or a reboot.  One option to address this problem is to run the service using systemd.
 
