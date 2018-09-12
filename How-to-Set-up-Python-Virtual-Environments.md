@@ -18,7 +18,7 @@ MTT requires the following packages, or their equivalents for your system, to wo
 * flex
 * python-pip
 
-####Install the following packages using: $ pip install
+#### Install the following packages using: $ pip install
 
 * virtualenv
 * virtualenvwrapper
