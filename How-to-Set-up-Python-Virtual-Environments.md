@@ -18,6 +18,11 @@ MTT requires the following packages, or their equivalents for your system, to wo
 * flex
 * python-pip
 
+####Install the following packages using: $ pip install
+
+* virtualenv
+* virtualenvwrapper
+
 ##### Edit Your Shell Script for VirtualEnv
 
 Add the following lines to .bashrc or your equivalent (.bash_profile for mac os-x for example):
