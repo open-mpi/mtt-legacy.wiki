@@ -36,7 +36,29 @@ Both the MTT Cherrypy Server as well as the PostgreSQL database need to be runni
 
 ### Linux (systemd)
 
-The above steps to start the MTT server will not insure that the service will get restarted in the event of a process failure or a reboot.  One option to address this problem is to run the service using systemd.
+The above steps to start the MTT server will not insure that the service will get restarted in the event of a process failure or a reboot.  One option to address this problem is to run the service using systemd.  An example server file, the one used on the aws.open-mpi.org instance is shown below:
+
+```
+[Unit]
+Description=Open MPI MTT CherryPy service
+After=network.target auditd.service
+
+[Service]
+ExecStart=/usr/bin/python /mnt/data/mtt.open-mpi.org/mtt/server/php/cherrypy/bin/mtt_server_service.py restart
+ExecStop=/usr/bin/python /mnt/data/mtt.open-mpi.org/mtt/server/php/cherrypy/bin/mtt_server_service.py stop
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=process
+Restart=always
+RestartSec=10
+PIDFile=/mnt/data/mtt.open-mpi.org/mtt/server/php/cherrypy/src/.mtt_server.pid
+#RestartPreventExitStatus=255
+Type=Forking
+User=mpiteam
+
+[Install]
+WantedBy=multi-user.target
+```
+Specifying the non-default location of the mtt server pid file is important, otherwise systemd gets confused.
 
 ## Interfaces
 
