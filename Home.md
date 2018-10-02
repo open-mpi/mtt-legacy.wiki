@@ -12,10 +12,8 @@ Users
    * [[January 3, 2007|News-03-Jan-2007]]: MTT 2.0 details
    * [[September 14, 2006|News-14-Sep-2006]]: MTT 1.x updates
 
- * Please sign up on the [MTT users mailing list](http://www.open-mpi.org/mailman/listinfo.cgi/mtt-users).  This is the main mechanism for the MTT developers to communicate with MTT users.
- * Optionally sign up on the ["testing" mailing list](http://www.open-mpi.org/mailman/listinfo.cgi/testing).  This list is used to send out short messages when new Open MPI nightly tarballs are created (or when they fail to create properly).
- * Optionally sign up on the [MTT OMPI results mailing list](http://www.open-mpi.org/mailman/listinfo.cgi/mtt-results).  Summaries of nightly MTT testing results are sent to this list (see [EmailReportsSchedule schedule]).
- * Optionally sign up on the [MTT developers mailing list](http://www.open-mpi.org/mailman/listinfo.cgi/mtt-devel).  This is where the developers discuss ongoing MTT development issues.
+ * Please sign up on the [MTT users mailing list](https://lists.open-mpi.org/mailman/listinfo/mtt-users).  This is the main mechanism for the MTT developers to communicate with MTT users.
+ * Optionally sign up on the [MTT developers mailing list](https://lists.open-mpi.org/mailman/listinfo/mtt-devel).  This is where the developers discuss ongoing MTT development issues.
  * [[Go read the MTT overview|MTTOverview]].
  * [[See this page|OMPITesting]] for instructions on how to setup MTT to use for Open MPI testing.  You must be an Open MPI core member to do this.
  * [[See this page|CollPerformanceBakeoff]] for instructions on the fall 2007 MPI collective performance bakeoff.  You must be an Open MPI core member to do this.
