@@ -82,6 +82,13 @@ directory.
 -----
 ## Yearly Maintainance
 
+Verify that the tables are not already there (look for the year in the table names)
+```
+  shell$ psql-ompi
+  mtt=> \dt
+  mtt=> \di
+```
+
 ```
  (0) Log in as the mpiteam user
  (1) cd /mnt/data/mtt.open-mpi.org/mtt/server/sql/support
@@ -96,4 +103,5 @@ psql-ompi -f tmp/2019-test-build.sql
 psql-ompi -f tmp/2019-test-run.sql
 psql-ompi -f tmp/2019-indexes.sql
 psql-ompi -f tmp/2019-triggers.sql
+ (6) Verify the tables were inserted (see above)
 ```
