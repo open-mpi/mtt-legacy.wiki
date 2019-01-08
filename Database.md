@@ -77,3 +77,23 @@ Schema Documentation
 Some documentation on the MTT database schema design is located in the
 MTT [docs](https://svn.open-mpi.org/trac/mtt/browser/trunk/docs)
 directory.
+
+
+-----
+## Yearly Maintainance
+
+```
+ (0) Log in as the mpiteam user
+ (1) cd /mnt/data/mtt.open-mpi.org/mtt/server/sql/support
+ (2) less README
+ (3) EDIT create-partitions-test-run.pl to remove references to:  bios_id, firmware_id, provision_id, harasser_id
+       -- OMPI DB does not have these fields so the Test Run tables will fail to load if these references are in there.
+ (4) ./yearly-table-update.pl 2019
+ (5) Insert those tables using the commands displayed to the console
+     instead of "psql mtt -U mtt" use the wrapper "psql-ompi" like the following:
+psql-ompi -f tmp/2019-mpi-install.sql
+psql-ompi -f tmp/2019-test-build.sql
+psql-ompi -f tmp/2019-test-run.sql
+psql-ompi -f tmp/2019-indexes.sql
+psql-ompi -f tmp/2019-triggers.sql
+```
