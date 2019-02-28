@@ -9,12 +9,12 @@ Both the MTT Cherrypy Server as well as the PostgreSQL database need to be runni
 #### Set up database
 
 1.	Install PostgreSQL
-2.	psql -U USERNAME DBNAME -f /opt/mtt/server/sql/schemas-v3.sql
-3.	psql -U USERNAME DBNAME -f /opt/mtt/server/sql/summary/summary_tables.sql
-4.	psql -U USERNAME DBNAME -f /opt/mtt/server/sql/summary/summary_trigger.sql
-5.	psql -U USERNAME DBNAME -f /opt/mtt/server/sql/schemas-stats.sql
-6.	psql -U USERNAME DBNAME -f /opt/mtt/server/sql/schemas-reporter.sql
-7.	psql -U USERNAME DBNAME -f /opt/mtt/server/sql/schemas-indexes.sql
+2.	psql -U USERNAME -d DBNAME -f /opt/mtt/server/sql/schemas-v3.sql
+3.	psql -U USERNAME -d DBNAME -f /opt/mtt/server/sql/summary/summary_tables.sql
+4.	psql -U USERNAME -d DBNAME -f /opt/mtt/server/sql/summary/summary_trigger.sql
+5.	psql -U USERNAME -d DBNAME -f /opt/mtt/server/sql/schemas-stats.sql
+6.	psql -U USERNAME -d DBNAME -f /opt/mtt/server/sql/schemas-reporter.sql
+7.	psql -U USERNAME -d DBNAME -f /opt/mtt/server/sql/schemas-indexes.sql
  
 #### Set up server
 
