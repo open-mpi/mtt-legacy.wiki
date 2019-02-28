@@ -19,7 +19,7 @@ Both the MTT Cherrypy Server as well as the PostgreSQL database need to be runni
 #### Set up server
 
 1.	Create a .htpassword file
-2.      Exit any python virtual environment you are in - the next step will wipe it out.
+2.  Exit any python virtual environment you are in - the next step will wipe it out.
 3.	Navigate to /opt/mtt/server/php/cherrypy and run "python bin/mtt_server_install.py" to install server
 4.	Modify a copy of /opt/mtt/server/php/cherrypy/.htaccess.tmpl to point to created .htpassword file
 5.	Modify a copy of /opt/mtt/server/php/cherrypy/bin/mtt_server.cfg.tmpl to have DBNAME, USERNAME, PASSWORD, SERVERNAME, and SERVERPORT of the set up database
