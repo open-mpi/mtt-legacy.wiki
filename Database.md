@@ -6,7 +6,10 @@ This page describes how to setup the MTT PostgreSQL database. PostgreSQL was cho
 PostgreSQL Setup and Tuning
 -----
 
-MTT requires PostgreSQL 8.2 or later. We test with 8.2.4. Install PostgreSQL http://www.postgresql.org/
+MTT requires PostgreSQL 8.2 or later. We test with 8.2.4. 
+ 1. Install PostgreSQL http://www.postgresql.org/
+ 1. Create a database user named *mtt*. Consult PostgreSQL documentation for instructions.
+ 1. Create a database named *mtt*. Consult PostgreSQL documentation for instructions.
 
 The MTT database schema can stress a PostgreSQL installation as a result there are a few configuration options that need to be tweaked in order for PostgreSQL to perform well in the common case.
 
@@ -30,8 +33,7 @@ mtt=> set sort_mem = '256MB';
 Schema Setup
 -----
 
- 1. Create a database user named *mtt*. Consult PostgreSQL documentation for instructions.
- 1. Create a database named *mtt*. Consult PostgreSQL documentation for instructions.
+
  1. Find the sql scripts in `$MTT_TRUNK/server/sql/`.
    1. Load in the base tables `schemas-v3.sql`:
 ```sh
