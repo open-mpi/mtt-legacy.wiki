@@ -13,9 +13,21 @@ MTT requires PostgreSQL 8.2 or later. We test with 8.2.4.
 systemctl enable postgresql
 systemctl start postgresql
 ```
- 3. Login to the postgres
- 1. Create a database user named *mtt*. Consult PostgreSQL documentation for instructions.
- 1. Create a database named *mtt*. Consult PostgreSQL documentation for instructions.
+ 3. Login to the postgres instance as the 'postgres' user
+```
+su - postgres
+psql
+```
+ 4. Create a database user named *mtt*. 
+```
+postgres=# CREATE USER mtt WITH LOGIN PASSWORD '******' CREATEDB CREATEROLE;
+```
+
+ 5. Create a database named *mtt* and assign the owner to *mtt*. Then exit postgres.
+```
+postgres=# CREATE DATABASE mtt WITH OWNER mtt;
+postgres=# \q
+```
 
 The MTT database schema can stress a PostgreSQL installation as a result there are a few configuration options that need to be tweaked in order for PostgreSQL to perform well in the common case.
 
