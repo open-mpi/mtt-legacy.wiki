@@ -9,7 +9,10 @@ PostgreSQL Setup and Tuning
 MTT requires PostgreSQL 8.2 or later. We test with 8.2.4. 
  1. Install PostgreSQL http://www.postgresql.org/
  1. Set up the database to restart on boot. Start the postgresql service.
-
+```
+systemctl enable postgresql
+systemctl start postgresql
+```
  1. Login to the postgres
  1. Create a database user named *mtt*. Consult PostgreSQL documentation for instructions.
  1. Create a database named *mtt*. Consult PostgreSQL documentation for instructions.
