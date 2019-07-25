@@ -56,31 +56,25 @@ Schema Setup
 -----
 
 
- 1. Find the sql scripts in `$MTT_TRUNK/server/sql/`.
+ 1. cd to `$MTT_TRUNK/server/sql/`.
    1. Load in the base tables `schemas-v3.sql`:
-```sh
-shell$ psql -d mtt
-Welcome to psql 8.2.4, the PostgreSQL interactive terminal.
-
-Type:  \copyright for distribution terms
-       \h for help with SQL commands
-       \? for help with psql commands
-       \g or terminate with semicolon to execute query
-       \q to quit
-
+Don't worry about the "table xx does not exist, skipping" errors, they are normal.
+```
+shell$ psql -U mtt mtt
 mtt=> \i schemas-v3.sql
 ```
-   1. Load stats `schemas-stats.sql` and reporter `schemas-reporter`:
+   2. Load stats `schemas-stats.sql` and reporter `schemas-reporter`:
 ```
 mtt=> \i schemas-stats.sql
 mtt=> \i schemas-reporter.sql
 ```
-   1. Load the indexes `schemas-indexes.sql`:
+   3. Load the indexes `schemas-indexes.sql` and then exit:
 ```
 mtt=> \i schemas-indexes.sql
+mtt=> \q
 ```
- 1. Create the partition tables for `mpi_install`:
-   1. In the directory `$MTT_TRUNK/server/sql/support` there exists a script called `create-partitions-mpi-install.pl`. This script takes two (2) arguments: `YYYY MM`. Where `YYYY` is the fully qualified year, and `MM` is the month (01 - 12) or `XX` for all 12 months. Specifying a single month will only generate the partition tables for that month.
+ 2. Create the yearly partition tables:
+   1. In the directory `$MTT_TRUNK/server/sql/support` there exists a script called `create-partitions-mpi-install.pl`. This script takes two (2) arguments: `YYYY MM`. Where `YYYY` is the fully qualified year, and `MM` is the month (01 - 12) or `XX` for all 12 months. Specifying a single month will only generate the partition tables for that month. Also, see the README file in `$MTT_TRUNK/server/sql/support` for more information if needed.
    1. Use this script to generate the `mpi_install` partition tables. The following generates partition tables for 11/2006, 12/2006, and all months in 2007:
 ```sh
 $ cd $MTT_TRUNK/server/sql/support
@@ -88,13 +82,11 @@ $ ./create-partitions-mpi-install.pl 2006 11 >  mpi-install-part.sql
 $ ./create-partitions-mpi-install.pl 2006 12 >> mpi-install-part.sql
 $ ./create-partitions-mpi-install.pl 2007 XX >> mpi-install-part.sql
 ```
-   1. Load the partition tables into your database:
+   3. Create the yearly partition tables for `test_build` by following the same instructions as with `mpi_install`, but using the `create-partitions-test-build.pl` script.
+   1. Create the partition tables for `test_run` by following the same instructions as with `mpi_install`, but using the `create-partitions-test-run.pl` script.
+
+ 3. Load the yearly partition tables:
 ```
-mtt=> \i mpi-install-part.sql
-```
- 1. Create the partition tables for `test_build` by following the same instructions as with `mpi_install`, but using the `create-partitions-test-build.pl` script.
- 1. Create the partition tables for `test_run` by following the same instructions as with `mpi_install`, but using the `create-partitions-test-run.pl` script.
- 1. Now you should have the schemas in place for storing the MTT database.
 
 Schema Documentation
 -----
