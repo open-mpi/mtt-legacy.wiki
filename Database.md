@@ -31,13 +31,17 @@ postgres=# \q
 
 The MTT database schema can stress a PostgreSQL installation as a result there are a few configuration options that need to be tweaked in order for PostgreSQL to perform well in the common case.
 
- 1. Turn on remote access if your webserver is not the same machine as the database machine. Do this by editing the webserver information to `data/pg_hba.conf` and adjusting the `listen_address` option in the `data/postgresql.conf` file. See PostgreSQL documentation on how to properly set these values.
+ 1. Turn on remote access if your webserver is not the same machine as the database machine. Do this by editing the webserver information in `/var/lib/pgsql/data/pg_hba.conf` and adjusting the `listen_address` option in the `/var/lib/pgsql/data/postgresql.conf` file. See PostgreSQL documentation on how to properly set these values.
  1. For `VACUUM` we need to increment the Free Space Map parameters to something like the following:
 ```
 max_fsm_pages = 153600
 max_fsm_relations = 2000
 ```
- 1. Outside of these options, the defaults should be fine for most users.
+ 3. Outside of these options, the defaults should be fine for most users.
+ 1. Restart postgresql after editing configuration files.
+```
+systemctl restart postgresql
+```
 
 Some additional, per connection, options that are handy to know:
  * `constraint_exclusion`: This will allow the optimizer to use the check constraints on a table to include or exclude it from the search list. This is handy when searching partition tables by `start_timestamp` since the check constraint on each partition table represents a slice of time that does not overlap with any other table. So this option will speedup searches on narrow time ranges.
