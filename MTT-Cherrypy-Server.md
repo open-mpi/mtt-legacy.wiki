@@ -8,7 +8,7 @@ Both the MTT Cherrypy Server as well as the PostgreSQL database need to be runni
  
 #### Set up database
 
-See the [Database Wiki] (https://github.com/open-mpi/mtt/wiki/Database)
+See the Database Wiki (https://github.com/open-mpi/mtt/wiki/Database)
 
 
 #### Set up server
