@@ -25,7 +25,7 @@ postgres=# CREATE USER mtt WITH LOGIN PASSWORD '******' CREATEDB CREATEROLE;
  5. Create the 'mtt_viewer' user - for the reporter
 ```
 postgres=# CREATE USER mtt_viewer WITH LOGIN PASSWORD '******';
-
+```
  6. Create a database named *mtt* and assign the owner to *mtt* then exit.
 ```
 postgres=# CREATE DATABASE mtt WITH OWNER mtt;
