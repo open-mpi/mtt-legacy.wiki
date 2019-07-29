@@ -58,32 +58,36 @@ mtt=> set sort_mem = '256MB';
 ```
 Initial Schema Setup
 -----
- 1. cd to `$MTT_TRUNK/server/sql/`.
-   1. Load in the base tables `schemas-v3.sql`:
-Don't worry about the "table xx does not exist, skipping" errors, they are normal. Tables can be inserted into the database either by using the following command: psql mtt -U mtt -f file_to_insert.sql
+ 1. Load in the base tables `schemas-v3.sql`:
+cd to `$MTT_TRUNK/server/sql/`.
+
+Tables can be inserted into the database either by using the following command: psql mtt -U mtt -f file_to_insert.sql
 Or from inside the database as follows:
 ```
 shell$ psql -U mtt mtt
 mtt=> \i schemas-v3.sql
 ```
-   2. Load stats `schemas-stats.sql`, reporter `schemas-reporter` and indexes `schemas-indexes.sql` and exit the database:
+Don't worry about the "table xx does not exist, skipping" errors, they are normal. 
+
+ 2. Load stats `schemas-stats.sql`, reporter `schemas-reporter` and indexes `schemas-indexes.sql` and exit the database:
 ```
 mtt=> \i schemas-stats.sql
 mtt=> \i schemas-reporter.sql
 mtt=> \i schemas-indexes.sql
 mtt=> \q
 ```
- 2. cd to `$MTT_TRUNK/server/sql/summary`  
-   1. Load the summary tables. 
+ 3. Load the summary tables:
+cd to `$MTT_TRUNK/server/sql/summary`   
 ```
 shell$ psql -U mtt mtt -f summary_tables.sql
 ```
-   2. Load the summary triggers.
+  4. Load the summary triggers.
 ```
 shell$ psql -U mtt mtt -f summary_trigger.sql
 ```
- 3. cd to `$MTT_TRUNK/server/sql/support
-   1. Follow the directions below for Yearly Maintenance. Each year new tables need to be set up. This helps keep the size of the database reasonable for searching.
+ 5. Follow the directions below for Yearly Maintenance:
+cd to `$MTT_TRUNK/server/sql/support
+Each year new tables need to be set up. This helps keep the size of the database reasonable for searching.
 -----
 ## Yearly Maintenance
 
@@ -144,7 +148,7 @@ $ ./create-partitions-mpi-install.pl 2007 XX >> mpi-install-part.sql
    1. Create the partition tables for `indexes` by following the same instructions as with `mpi_install`, but using the `create-partitions-indexes.pl` script.
    1. cd to `$MTT_TRUNK/server/sql/summary`. Create the partition tables for `triggers` by following the same instructions as with `mpi_install`, but using the `create-partitions-trigger.pl` script.
 
- 2. Load the customized partition tables:
+ 1. Load the customized partition tables:
 Note: Order is critical!
 ```
 shell psql -U mtt mtt -f mpi-install.sql
@@ -171,7 +175,7 @@ psql-ompi -f tmp/2019-indexes.sql
 psql-ompi -f tmp/2019-triggers.sql
  (6) Verify the tables were inserted (see above)
 
-Schema Documentation
+##Schema Documentation
 -----
 
 Some documentation on the MTT database schema design is located in the
