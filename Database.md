@@ -176,14 +176,15 @@ shell psql -U mtt mtt -f triggers.sql
 
 Instead of "psql mtt -U mtt" use the wrapper "psql-ompi" like the following:
 
-psql-ompi -f tmp/2019-mpi-install.sql
-psql-ompi -f tmp/2019-test-build.sql
-psql-ompi -f tmp/2019-test-run.sql
-psql-ompi -f tmp/2019-indexes.sql
-psql-ompi -f tmp/2019-triggers.sql
- 1. Verify the tables were inserted (see above)
+psql-ompi -f tmp/2019-mpi-install.sql  
+psql-ompi -f tmp/2019-test-build.sql  
+psql-ompi -f tmp/2019-test-run.sql 
+psql-ompi -f tmp/2019-indexes.sql 
+psql-ompi -f tmp/2019-triggers.sql 
 
-##Schema Documentation
+ 7. Verify the tables were inserted (see above)
+
+## Schema Documentation
 
 Some documentation on the MTT database schema design is located in the MTT [docs](https://svn.open-mpi.org/trac/mtt/browser/trunk/docs) directory.
 
