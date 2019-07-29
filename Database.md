@@ -90,10 +90,9 @@ shell$ psql -U mtt mtt -f summary_trigger.sql
 ```
  5. Follow the directions below for Yearly Maintenance:
 
-cd to `$MTT_TRUNK/server/sql/support`
-
 Each year new tables need to be set up. This helps keep the size of the database reasonable for searching.
------
+
+
 ## Yearly Maintenance
 
 Verify that the tables are not already there (look for the year in the table names). 
