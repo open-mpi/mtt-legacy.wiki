@@ -111,6 +111,7 @@ Note: If it is necessary to create tables only for specific months and years - S
 shell$ ./yearly-table-update.pl 2019
 ```
 Follow the instructions to install the files. Here is an example of the output of yearly-table-update:
+```
 ----------------------------------------------------------------------
 Creating Tables for year: 2019
 ----------------------------------------------------------------------
@@ -137,7 +138,7 @@ psql mtt -U mtt -f tmp/2019-test-build.sql
 psql mtt -U mtt -f tmp/2019-test-run.sql
 psql mtt -U mtt -f tmp/2019-indexes.sql
 psql mtt -U mtt -f tmp/2019-triggers.sql
-
+```
 ## Detailed Partition Table Maintenance
 
    1. In the directory `$MTT_TRUNK/server/sql/support` there exists a script called `create-partitions-mpi-install.pl`. This script takes two (2) arguments: `YYYY MM`. Where `YYYY` is the fully qualified year, and `MM` is the month (01 - 12) or `XX` for all 12 months. Specifying a single month will only generate the partition tables for that month. Also, see the README file in `$MTT_TRUNK/server/sql/support` for more information if needed.
