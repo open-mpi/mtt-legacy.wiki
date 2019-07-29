@@ -178,9 +178,9 @@ Instead of "psql mtt -U mtt" use the wrapper "psql-ompi" like the following:
 
 psql-ompi -f tmp/2019-mpi-install.sql  
 psql-ompi -f tmp/2019-test-build.sql  
-psql-ompi -f tmp/2019-test-run.sql 
-psql-ompi -f tmp/2019-indexes.sql 
-psql-ompi -f tmp/2019-triggers.sql 
+psql-ompi -f tmp/2019-test-run.sql  
+psql-ompi -f tmp/2019-indexes.sql  
+psql-ompi -f tmp/2019-triggers.sql  
 
  7. Verify the tables were inserted (see above)
 
