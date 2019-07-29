@@ -59,9 +59,11 @@ mtt=> set sort_mem = '256MB';
 Initial Schema Setup
 -----
  1. Load in the base tables `schemas-v3.sql`:
+
 cd to `$MTT_TRUNK/server/sql/`.
 
 Tables can be inserted into the database either by using the following command: psql mtt -U mtt -f file_to_insert.sql
+
 Or from inside the database as follows:
 ```
 shell$ psql -U mtt mtt
@@ -77,6 +79,7 @@ mtt=> \i schemas-indexes.sql
 mtt=> \q
 ```
  3. Load the summary tables:
+
 cd to `$MTT_TRUNK/server/sql/summary`   
 ```
 shell$ psql -U mtt mtt -f summary_tables.sql
@@ -86,7 +89,9 @@ shell$ psql -U mtt mtt -f summary_tables.sql
 shell$ psql -U mtt mtt -f summary_trigger.sql
 ```
  5. Follow the directions below for Yearly Maintenance:
-cd to `$MTT_TRUNK/server/sql/support
+
+cd to `$MTT_TRUNK/server/sql/support`
+
 Each year new tables need to be set up. This helps keep the size of the database reasonable for searching.
 -----
 ## Yearly Maintenance
@@ -99,6 +104,7 @@ Verify that the tables are not already there (look for the year in the table nam
   mtt=> \q
 ```
  1. Create partition tables for the current year:
+
 Note: If it is necessary to create tables only for specific months and years - See the more detailed instructions below in 'Detailed Partition Table Maintenance'. 
 
   1. cd to `$MTT_TRUNK/server/sql/support` and run the yearly-table-update followed by the year. To create all the tables for 2019 you would enter the following command:
