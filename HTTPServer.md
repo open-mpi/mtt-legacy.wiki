@@ -7,20 +7,41 @@ Apache Setup
 =====
 
 To install Apache2 with PHP support the following packages need to be installed (package names may differ based on your specific operating system):  
+
 apache2  
 php7  
 apache2-mod_php7  
 
-Make sure you have Apache setup with PHP. In the following sections we assume you have a directory called `$WWW_ROOT/www/mtt` that resolves to the address `http://my-server/mtt`. Make sure the file upload size settings are high enough to accept `MTTDatabase` submissions:
+In the following sections we assume you have a directory called `$WWW_ROOT/www/mtt` that resolves to the address `http://my-server/mtt`. Make sure the file upload size settings are high enough to accept `MTTDatabase` submissions:
 ```
-/etc/php.ini:
+/etc/php7/apache2/php.ini:
 ; Maximum allowed size for uploaded files.
 upload_max_filesize = 20M
-
-/etc/httpd/conf/httpd.conf:
-# Limit Upload to 20Mb
-LimitRequestBody 20971520
+; Maximum size of POST data that PHP will accept.
+post_max_size = 20M
 ```
+
+Create a virtual host configuration in Apache2 for the MTT Reporter server.
+ 1. cd to /etc/apache2/vhosts.d.  May be /etc/httpd/vhosts.d
+ 1. cp vhost.template mtt_reporter.conf
+ 1. Edit the mtt_reporter.conf to reflect your setup. 
+```
+
+<VirtualHost *:80>
+    ServerName your_server_name.here
+    DocumentRoot $WWW_ROOT/www/
+    ErrorLog /var/www/mtt/tmp/log/MTT_Reporter_error.log
+    CustomLog /var/www/mtt/tmp/log/access.log combined
+    <Directory "$WWW_ROOT/www/mtt">
+        Options Indexes FollowSymLinks
+        AllowOverride None
+        Require all granted
+        # Limit Upload to 20Mb
+        LimitRequestBody 20971520
+    </Directory>
+</VirtualHost>
+```
+
 MTT Setup
 =====
 
