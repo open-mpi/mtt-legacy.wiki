@@ -15,18 +15,18 @@ These instructions should be performed as root.
 
  1. Copy the files in `$MTT_TRUNK/server/php` to `$WWW_ROOT/www/mtt`. Make sure the files are readable by the Apache user. You may need to mkdir www.
 ```
-cp -R $MTT_TRUNK/server/php $WWW_ROOT/www/mtt
-chmod -R 755 $WWW_ROOT/www/mtt
+$ cp -R $MTT_TRUNK/server/php $WWW_ROOT/www/mtt
+$ chmod -R 755 $WWW_ROOT/www/mtt
 ```
  2. Create a `tmp` directory in `$WWW_ROOT/www/mtt/`. This directory should be readable **and** writable by the Apache user since this is where graphs are temporarily stored.
 ```
-mkdir $WWW_ROOT/www/mtt/tmp
-mkdir $WWW_ROOT/www/mtt/tmp/log
-chmod -R 777 $WWW_ROOT/www/mtt/tmp
+$ mkdir $WWW_ROOT/www/mtt/tmp
+$ mkdir $WWW_ROOT/www/mtt/tmp/log
+$ chmod -R 777 $WWW_ROOT/www/mtt/tmp
 ```
  3. Edit the `$WWW_ROOT/www/mtt/config.inc` file. First create it:
 ```
-cp config.inc.tmpl config.inc
+$ cp config.inc.tmpl config.inc
 ```
    * If this is *not* the real MTT Reporter database server (i.e. it is something set up to troubleshoot issues) comment out the first section of the code from line 4 to line 26. Edit line 44 to reflect your local installation /$WWW_ROOT/www/mtt/body_suffix.html. Comment out mtt_http_username and mtt_http_password. Edit mtt_graph_tmp_dir and mtt_err_log_file to reflect your www/mtt/tmp directory.:
    * If you have a Google Analytics account you can specify the account number in the `$mtt_google_analytics_account` field.
@@ -63,7 +63,6 @@ Create a virtual host configuration in Apache2 for the MTT Reporter server.
  1. cp vhost.template mtt_reporter.conf
  1. Edit the mtt_reporter.conf to reflect your setup. 
 ```
-
 <VirtualHost *:80>
     ServerName your_server_name.here
     DocumentRoot $WWW_ROOT/www/mtt
@@ -80,8 +79,12 @@ Create a virtual host configuration in Apache2 for the MTT Reporter server.
 ```
  4. Start up the server and enable it to start on reboot.
 ```
-systemctl start apache2      (or httpd)
-systemctl enable apache2     (or httpd)
+$ systemctl start apache2      (or httpd)
+$ systemctl enable apache2     (or httpd)
 ```
- 5. Go to `http://my-server/mtt` and you should see the reporter running.
+ 5. Enable PHP with apache2 as follows.
+```
+$ a2enmod php7
+```
+ 6. Go to `http://my-server/mtt` and you should see the reporter running.
  1. MTT Clients can submit data to `http://my-server/mtt/submit`.
