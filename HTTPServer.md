@@ -3,23 +3,26 @@ HTTP Server Setup
 
 This page describes how to setup the MTT HTTP Server used for submitting and viewing MTT results. Most of the code is written in PHP. This server works with both the perl and python MTT clients. To enable reporting from the python client follow the instructions in the MTT Wiki "MTT Cherrypy Server" after completing these instructions.
 
-Note that different operating systems treat Httpd/Apache2 differently. This wiki was written while setting up the HTTP Server and PHP on OpenSUSE Leap 42.2. Many instructions on setting up httpd/Apache2 suggest editing either the httpd.conf or apache2.conf (depends on operating system). This should be avoided because a future update of the software could overwrite those files. A better practice is to use a virtual host configuration file as described here.
+Note that different operating systems treat Httpd/Apache2 differently. This wiki was written while setting up the HTTP Server and PHP on OpenSUSE Leap 42.2. 
+
+Many instructions on setting up httpd/Apache2 suggest editing either the httpd.conf or apache2.conf (depends on operating system). This should be avoided because a future update of the software could overwrite those files. A better practice is to use a virtual host configuration file as described here.
 
 MTT Setup
 =====
 These instructions should be performed as root.   
-$MTT_TRUNK refers to the absolute path to your local mtt installation. 
-$WWW_ROOT refers to the absolute path to the www/mtt directory. Default is /var/www/mtt.
+`$MTT_TRUNK` refers to the absolute path to your local mtt installation. 
+`$WWW_ROOT` refers to the absolute path to the www/mtt directory. Default is /var/www/mtt.
 
  1. Copy the files in `$MTT_TRUNK/server/php` to `$WWW_ROOT/www/mtt`. Make sure the files are readable by the Apache user. You may need to mkdir www.
 ```
 cp -R $MTT_TRUNK/server/php $WWW_ROOT/www/mtt
-chmod a +r $WWW_ROOT/www/mtt
+chmod -R 755 $WWW_ROOT/www/mtt
 ```
  2. Create a `tmp` directory in `$WWW_ROOT/www/mtt/`. This directory should be readable **and** writable by the Apache user since this is where graphs are temporarily stored.
 ```
 mkdir $WWW_ROOT/www/mtt/tmp
-chmod a +rw $WWW_ROOT/www/mtt/tmp
+mkdir $WWW_ROOT/www/mtt/tmp/log
+chmod -R 777 $WWW_ROOT/www/mtt/tmp
 ```
  3. Edit the `$WWW_ROOT/www/mtt/config.inc` file. First create it:
 ```
@@ -56,14 +59,14 @@ post_max_size = 20M
 ```
 
 Create a virtual host configuration in Apache2 for the MTT Reporter server.
- 1. cd to /etc/apache2/vhosts.d.  May be /etc/httpd/vhosts.d
+ 1. cd to `/etc/apache2/vhosts.d`.
  1. cp vhost.template mtt_reporter.conf
  1. Edit the mtt_reporter.conf to reflect your setup. 
 ```
 
 <VirtualHost *:80>
     ServerName your_server_name.here
-    DocumentRoot $WWW_ROOT/www/
+    DocumentRoot $WWW_ROOT/www/mtt
     ErrorLog /var/www/mtt/tmp/log/MTT_Reporter_error.log
     CustomLog /var/www/mtt/tmp/log/access.log combined
     <Directory "$WWW_ROOT/www/mtt">
@@ -75,7 +78,5 @@ Create a virtual host configuration in Apache2 for the MTT Reporter server.
     </Directory>
 </VirtualHost>
 ```
-
-
  4. Go to `http://my-server/mtt` and you should see the reporter running.
  1. MTT Clients can submit data to `http://my-server/mtt/submit`.
