@@ -82,6 +82,6 @@ Create a virtual host configuration in Apache2 for the MTT Reporter server.
 ```
 systemctl start apache2      (or httpd)
 systemctl enable apache2     (or httpd)
-
+```
  5. Go to `http://my-server/mtt` and you should see the reporter running.
  1. MTT Clients can submit data to `http://my-server/mtt/submit`.
