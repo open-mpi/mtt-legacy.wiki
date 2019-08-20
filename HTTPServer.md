@@ -1,34 +1,34 @@
 HTTP Server Setup
 =====
 
-This page describes how to setup the MTT HTTP Server used for submitting and viewing MTT results. Most of the code is written in PHP. This server works with both the perl and python MTT clients. To enable reporting from the python client follow the instructions in the MTT Wiki "MTT Cherrypy Server" after completing these instructions.
+This page describes how to setup the MTT HTTP Server used for submitting and viewing MTT results. Most of the code is written in PHP. This server works with both the perl and python MTT clients. To enable reporting from the python client follow the instructions in the MTT Wiki ["MTT Cherrypy Server"](https://github.com/open-mpi/mtt/wiki/MTT-Cherrypy-Server) after completing these instructions.
 
 Note that different operating systems treat Httpd/Apache2 differently. This wiki was written while setting up the HTTP Server and PHP on OpenSUSE Leap 42.2. 
 
-Many instructions on setting up httpd/Apache2 suggest editing either the httpd.conf or apache2.conf (depends on operating system). This should be avoided because a future update of the software could overwrite those files. A better practice is to use a virtual host configuration file as described here.
+Many instructions on setting up httpd/Apache2 suggest editing either the httpd.conf or apache2.conf (depends on operating system). This should be avoided because a future update of the software could overwrite those files. A better practice is to use a virtual host configuration file as described [here](#vh).
 
 MTT Setup
 =====
 These instructions should be performed as root.   
-`$MTT_TRUNK` refers to the absolute path to your local mtt installation. 
+`$MTT_TRUNK` refers to the absolute path to your local root mtt installation. 
 `$WWW_ROOT` refers to the absolute path to the www/mtt directory. Default is /var/www/mtt.
 
- 1. Copy the files in `$MTT_TRUNK/server/php` to `$WWW_ROOT/www/mtt`. Make sure the files are readable by the Apache user. You may need to mkdir www.
+ 1. Copy the files in `$MTT_TRUNK/server/php` to `$WWW_ROOT`. Make sure the files are readable by the Apache user. You may need to mkdir www.
 ```
-$ cp -R $MTT_TRUNK/server/php $WWW_ROOT/www/mtt
-$ chmod -R 755 $WWW_ROOT/www/mtt
+$ cp -R $MTT_TRUNK/server/php $WWW_ROOT
+$ chmod -R 755 $WWW_ROOT
 ```
- 2. Create a `tmp` directory in `$WWW_ROOT/www/mtt/`. This directory should be readable **and** writable by the Apache user since this is where graphs are temporarily stored.
+ 2. Create a `tmp` directory in `$WWW_ROOT`. This directory should be readable **and** writable by the Apache user since this is where graphs are temporarily stored. For example:
 ```
-$ mkdir $WWW_ROOT/www/mtt/tmp
-$ mkdir $WWW_ROOT/www/mtt/tmp/log
-$ chmod -R 777 $WWW_ROOT/www/mtt/tmp
+$ mkdir /var/www/mtt/tmp
+$ mkdir /var/www/mtt/tmp/log
+$ chmod -R 777 /var/www/mtt/tmp
 ```
- 3. Edit the `$WWW_ROOT/www/mtt/config.inc` file. First create it:
+ 3. Edit the `$WWW_ROOT/config.inc` file. First create it:
 ```
-$ cp config.inc.tmpl config.inc
+$ cp /var/www/mtt/config.inc.tmpl /var/www/mtt/config.inc
 ```
-   * If this is *not* the real MTT Reporter database server (i.e. it is something set up to troubleshoot issues) comment out the first section of the code from line 4 to line 26. Edit line 44 to reflect your local installation /$WWW_ROOT/www/mtt/body_suffix.html. Comment out mtt_http_username and mtt_http_password. Edit mtt_graph_tmp_dir and mtt_err_log_file to reflect your www/mtt/tmp directory.:
+ * If this is *not* the real MTT Reporter database server (i.e. it is something set up to troubleshoot issues) comment out the first section of the code from line 13 to line 26. Edit line 44 to reflect your local installation in /$WWW_ROOT (/var/www/mtt/body_suffix.html for example). Comment out mtt_http_username and mtt_http_password. Edit mtt_graph_tmp_dir and mtt_err_log_file to reflect your $WWW_ROOT/tmp directory.:
    * If you have a Google Analytics account you can specify the account number in the `$mtt_google_analytics_account` field.
 
    * Set the database name in `$mtt_database_name` as follows:
@@ -48,8 +48,9 @@ To install Apache2 with PHP support the following packages need to be installed 
 apache2  
 php7  
 apache2-mod_php7  
+php7-pgsql
 
-In the following sections we assume you have a directory called `$WWW_ROOT/www/mtt` that resolves to the address `http://my-server/mtt`. Make sure the file upload size settings are high enough to accept `MTTDatabase` submissions:
+In the following sections we assume you have a directory called `$WWW_ROOT` that resolves to the address `http://my-server/mtt`. Make sure the file upload size settings are high enough to accept `MTTDatabase` submissions:
 ```
 /etc/php7/apache2/php.ini:
 ; Maximum allowed size for uploaded files.
@@ -65,16 +66,17 @@ Create a virtual host configuration in Apache2 for the MTT Reporter server.
 ```
 <VirtualHost *:80>
     ServerName your_server_name.here
-    DocumentRoot $WWW_ROOT/www/mtt
-    ErrorLog /var/www/mtt/tmp/log/MTT_Reporter_error.log
-    CustomLog /var/www/mtt/tmp/log/access.log combined
-    <Directory "$WWW_ROOT/www/mtt">
+    DocumentRoot $WWW_ROOT
+    ErrorLog $WWW_ROOT/tmp/log/MTT_Reporter_error.log
+    CustomLog $WWW_ROOT/tmp/log/access.log combined
+    <Directory "$$WWW_ROOT">
         Options Indexes FollowSymLinks
         AllowOverride None
         Require all granted
         # Limit Upload to 20Mb
         LimitRequestBody 20971520
     </Directory>
+
 </VirtualHost>
 ```
  4. Start up the server and enable it to start on reboot.
