@@ -186,5 +186,5 @@ psql-ompi -f tmp/2019-triggers.sql
 
 ## Schema Documentation
 
-Some documentation on the MTT database schema design is located in the MTT [docs](https://svn.open-mpi.org/trac/mtt/browser/trunk/docs) directory.
+Some documentation on the MTT database schema design is located in the MTT [docs](https://github.com/open-mpi/mtt/tree/master/docs) directory.
 
