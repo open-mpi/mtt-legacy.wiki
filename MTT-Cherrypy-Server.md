@@ -4,27 +4,23 @@ The MTT Cherrypy Server creates a layer of abstraction between MTT Python Client
 
 ## Configuring and starting the server
 
-Both the MTT Cherrypy Server as well as the PostgreSQL database need to be running for the server to work correctly. Below are instructions for setting up the database as well as the server, and then a hint on testing the setup.
- 
-#### Set up database
-
-See the Database Wiki (https://github.com/open-mpi/mtt/wiki/Database)
-
+Both the MTT Cherrypy Server as well as the PostgreSQL database need to be running for the server to work correctly. Below are instructions for setting up the the server and then a hint on testing the setup.
 
 #### Set up server
+1. Install MTT in /opt. cd to /opt/mtt/server/php/cherrypy
+1. Create a .htpasswd file. See http://www.htaccesstools.com/htpasswd-generator/
+1. The next step will create a new virtual environment in /opt/mtt/server/php/cherrypy/src/env. To find out what version of python the server will use type `python --version` on the command line. Any python > version 2.7 will work.
+1. Navigate to /opt/mtt/server/php/cherrypy and run "python bin/mtt_server_install.py" to install the server. 
+1. Modify a copy of /opt/mtt/server/php/cherrypy/.htaccess.tmpl to point to created .htpasswd file. NOTE: This is not implemented. All lines in .htaccess should be commented out.
+1. copy `/opt/mtt/server/php/cherrypy/bin/mtt_server.cfg.tmpl` to `/opt/mtt/server/php/cherrypy/bin/mtt_server.cfg`. Edit the new file to have DBNAME, USERNAME, PASSWORD, SERVERNAME, and SERVERPORT of your database'
+1. Navigate to `/opt/mtt/server/php/cherrypy` and run "python bin/mtt_server_service.py start" to start server
 
-1.	Create a .htpassword file
-2.  Exit any python virtual environment you are in - the next step will wipe it out.
-3.	Navigate to /opt/mtt/server/php/cherrypy and run "python bin/mtt_server_install.py" to install server
-4.	Modify a copy of /opt/mtt/server/php/cherrypy/.htaccess.tmpl to point to created .htpassword file
-5.	Modify a copy of /opt/mtt/server/php/cherrypy/bin/mtt_server.cfg.tmpl to have DBNAME, USERNAME, PASSWORD, SERVERNAME, and SERVERPORT of the set up database
-6.	Navigate to /opt/mtt/server/php/cherrypy and run "python bin/mtt_server_service.py start" to start server
 
 #### The server can be tested by running this code (assuming dbname, password, and all metadata are set up correctly):
 
     echo "Output of RESTful POST to database test:"
-    curl -H "Content-Type: application/json" -X POST -d '{"data" : [ {"bitness": 0, "endian": "test", "vpath_mode": "test", "platform_hardware": "test", "platform_type": "test", "os_name": "test", "os_version": "test", "compiler_name": "test", "compiler_version": "test", "mpi_name": "test", "mpi_version": "test", "configure_arguments": "test", "start_timestamp": "Mon Jan 1 00:00:00 2000", "duration": "0 Seconds", "result_message": "test", "test_result": 0, "exit_value": 0, "merge_stdout_stderr": 0, "result_stderr": "test"} ], "metadata" : {"client_serial": 12345, "hostname": "test.test.com", "local_username": "test", "mtt_client_version": "4.0a1", "phase": "MPI Install", "platform_name": "sample_platform", "trial": 1}}' http://localhost:9080/submit --user mtt:mttuser
-    if [ `psql "dbname=mtt host=localhost user=mtt password=mttuser port=5432" -c "copy (select start_timestamp from mpi_install where result_stderr like 'test') to stdout" |grep "2000-01-01 00:00:00"` ]; then
+    curl -H "Content-Type: application/json" -X POST -d '{"data" : [ {"bitness": 0, "endian": "test", "vpath_mode": "test", "platform_hardware": "test", "platform_type": "test", "os_name": "test", "os_version": "test", "compiler_name": "test", "compiler_version": "test", "mpi_name": "test", "mpi_version": "test", "configure_arguments": "test", "start_timestamp": "Mon Jan 1 00:00:00 2000", "duration": "0 Seconds", "result_message": "test", "test_result": 0, "exit_value": 0, "merge_stdout_stderr": 0, "result_stderr": "test"} ], "metadata" : {"client_serial": 12345, "hostname": "test.test.com", "local_username": "test", "mtt_client_version": "4.0a1", "phase": "MPI Install", "platform_name": "sample_platform", "trial": 1}}' http://localhost:9080/submit --user mtt:******
+    if [ `psql "dbname=mtt host=localhost user=mtt password=****** port=5432" -c "copy (select start_timestamp from mpi_install where result_stderr like 'test') to stdout" |grep "2000-01-01 00:00:00"` ]; then
         echo "MTT Server is not working correctly"
     else
         echo "MTT Server is working correctly"
@@ -32,7 +28,7 @@ See the Database Wiki (https://github.com/open-mpi/mtt/wiki/Database)
 
 ### Linux (systemd)
 
-The above steps to start the MTT server will not insure that the service will get restarted in the event of a process failure or a reboot.  One option to address this problem is to run the service using systemd.  An example server file, the one used on the aws.open-mpi.org instance is shown below:
+The above steps to start the MTT server will not insure that the service will get restarted in the event of a process failure or a reboot.  One option to address this problem is to run the service using systemd.  Here is an example configuration file for systemd:
 
 ```
 [Unit]
@@ -40,21 +36,26 @@ Description=Open MPI MTT CherryPy service
 After=network.target auditd.service
 
 [Service]
-ExecStart=/usr/bin/python /mnt/data/mtt.open-mpi.org/mtt/server/php/cherrypy/bin/mtt_server_service.py restart
-ExecStop=/usr/bin/python /mnt/data/mtt.open-mpi.org/mtt/server/php/cherrypy/bin/mtt_server_service.py stop
+ExecStart=/opt/mtt/server/php/cherrypy/src/env/bin/python /opt/mtt/server/php/cherrypy/bin/mtt_server_service.py restart
+ExecStop=/opt/mtt/server/php/cherrypy/src/env/bin/python /opt/mtt/server/php/cherrypy/bin/mtt_server_service.py stop
 ExecReload=/bin/kill -HUP $MAINPID
 KillMode=process
 Restart=always
 RestartSec=10
-PIDFile=/mnt/data/mtt.open-mpi.org/mtt/server/php/cherrypy/src/.mtt_server.pid
+PIDFile=/opt/mtt/server/php/cherrypy/src/.mtt_server.pid
 #RestartPreventExitStatus=255
 Type=Forking
-User=mpiteam
+User=root
 
 [Install]
 WantedBy=multi-user.target
 ```
 Specifying the non-default location of the mtt server pid file is important, otherwise systemd gets confused.
+To set up systemd to run the MTT_cherrypy.service at boot enter:
+```
+$ systemctl enable MTT_cherrypy.service
+```
+
 
 ## Interfaces
 
@@ -73,7 +74,7 @@ Sample Submit:
     curl -H "Content-Type: application/json" -X POST -d \
     '{"data" : [ {"bitness": 0, "endian": "battest", "vpath_mode": "battest", "platform_hardware": "battest", "platform_type": "test", "os_name": "battest", "os_version": "battest", "compiler_name": "battest", "compiler_version": "battest", "mpi_name": "battest", "mpi_version": "battest", "configure_arguments": "battest", "start_timestamp": "Mon Jan 1 00:00:00 2000", "duration": "0 Seconds", "result_message": "battest", "test_result": 0, "exit_value": 0, "merge_stdout_stderr": 0, "result_stderr": "battest"} ],
     "metadata" : {"client_serial": 12345, "hostname": "battest.battest.com", "local_username": "battest", "mtt_client_version": "4.0a1", "phase": "MPI Install", "platform_name": "sample_platform", "trial": 1}}' \
-    http://localhost:9080/submit --user mtt:mttuser
+    http://localhost:9080/submit --user mtt:******
 
 Result:
 
@@ -87,7 +88,7 @@ Output returns all accessible fields.
 
 Sample Query:
 
-    curl -H "Content-Type: application/json" -X POST -d '{}' http://localhost:9080/fields --user mtt:mttuser
+    curl -H "Content-Type: application/json" -X POST -d '{}' http://localhost:9080/fields --user mtt:******
 
 Result:
 
@@ -104,7 +105,7 @@ Output is a list of query resutls where each query result is a list correspondin
 
 Sample Query:
 
-    curl -H "Content-Type: application/json" -X POST -d '{"phase" : "install", "columns" : ["mpi_version", "start_timestamp", "test_result", "exit_value"], "search" : {"mpi_version" : "battest"}, "metadata" : {}}' http://localhost:9080/detail --user mtt:mttuser
+    curl -H "Content-Type: application/json" -X POST -d '{"phase" : "install", "columns" : ["mpi_version", "start_timestamp", "test_result", "exit_value"], "search" : {"mpi_version" : "battest"}, "metadata" : {}}' http://localhost:9080/detail --user mtt:******
 
 Result:
 
@@ -118,7 +119,7 @@ Output is a list of query results, combining similar results and aggregating sta
 
 Sample Query:
 
-    curl -H "Content-Type: application/json" -X POST -d '{"phase" : "install", "columns" : ["mpi_version", "start_timestamp", "test_result", "exit_value"], "search" : {"mpi_version" : "battest"}, "metadata" : {}}' http://localhost:9080/summary --user mtt:mttuser
+    curl -H "Content-Type: application/json" -X POST -d '{"phase" : "install", "columns" : ["mpi_version", "start_timestamp", "test_result", "exit_value"], "search" : {"mpi_version" : "battest"}, "metadata" : {}}' http://localhost:9080/summary --user mtt:******
 
 Result:
 
