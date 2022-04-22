@@ -9,8 +9,19 @@ The MPI Testing Tool (MTT) is an infrastructure to test an MPI implementation.  
 Users
 -----
 
+ * MTT user news
+   * [[May 9, 2007|News-09-May-2007]]: MTT 2.1 details
+   * [[January 31, 2007|News-31-Jan-2007]]: MTT 2.0.1 details
+   * [[January 3, 2007|News-03-Jan-2007]]: MTT 2.0 details
+   * [[September 14, 2006|News-14-Sep-2006]]: MTT 1.x updates
+
  * Please sign up on the [MTT users mailing list](https://lists.open-mpi.org/mailman/listinfo/mtt-users).  This is the main mechanism for the MTT developers to communicate with MTT users.
  * Optionally sign up on the [MTT developers mailing list](https://lists.open-mpi.org/mailman/listinfo/mtt-devel).  This is where the developers discuss ongoing MTT development issues.
+ * [[Go read the MTT overview|MTTOverview]].
+ * [[See this page|OMPITesting]] for instructions on how to setup MTT to use for Open MPI testing.  You must be an Open MPI core member to do this.
+ * [[See this page|CollPerformanceBakeoff]] for instructions on the fall 2007 MPI collective performance bakeoff.  You must be an Open MPI core member to do this.
+ * [[See this page|MTTINIFileFields]] for a detailed list of all available fields in the INI file.
+ * [[Having problems?|Troubleshooting]]
  * [[See this page|WebUIGuide]] for a guide to the web-based MTT reports
 
 Developers
@@ -18,3 +29,6 @@ Developers
 
  * [[MTT Database|Database]] Setup Notes
  * [[MTT HTTP Server|HTTPServer]] Setup Notes
+ * [[MTT Server Maintenance|ServerMaintenance]] Notes
+ * [[Transition to database schema version 2|SchemaVersion2]]
+ * [[Ideas for new features in MTT|MttNewFeaturesIdeas]]
